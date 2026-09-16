@@ -1,0 +1,13 @@
+services:
+  web:
+    image: nginx
+    volumes:
+    - ./website:/usr/share/nginx/html
+    environment:
+    - NGINX_PORT=80
+    networks:
+      - caddy_docker-network
+    restart: always
+networks:
+  caddy_docker-network:
+    external: true
