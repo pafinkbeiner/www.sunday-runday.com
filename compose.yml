@@ -1,6 +1,7 @@
 services:
   web:
     image: nginx
+    container_name: sunday-runday
     volumes:
     - ./website:/usr/share/nginx/html
     environment:
