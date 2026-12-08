@@ -3,9 +3,15 @@ services:
     image: nginx
     container_name: sunday-runday
     volumes:
-    - ./website:/usr/share/nginx/html
+    - ./website:/usr/share/nginx/html:ro
+    - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     environment:
     - NGINX_PORT=80
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"
     networks:
       - caddy_docker-network
     restart: always
