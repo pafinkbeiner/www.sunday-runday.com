@@ -14,7 +14,19 @@ export type Database = DatabaseSync;
 //      name TEXT NOT NULL,
 //      created_at TEXT NOT NULL DEFAULT (datetime('now'))
 //    ) STRICT;`
-const migrations: readonly string[] = [];
+const migrations: readonly string[] = [
+  // 1: Whether the run of a division takes place on a given Sunday. Without a
+  // row it takes place as usual; a row is only needed to cancel a run (or to
+  // add a note).
+  `CREATE TABLE run_status (
+     division TEXT NOT NULL,
+     date TEXT NOT NULL,
+     status TEXT NOT NULL CHECK (status IN ('findet-statt', 'faellt-aus')),
+     note TEXT,
+     updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+     PRIMARY KEY (division, date)
+   ) STRICT;`
+];
 
 function migrate(db: DatabaseSync): void {
   const row = db.prepare('PRAGMA user_version').get() as { user_version: number };

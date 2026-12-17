@@ -9,6 +9,10 @@
 // Seite auch ohne JavaScript etwas Sinnvolles zeigt. Ändern sich dort Ort oder
 // Texte, bitte auch index.html anpassen.
 //
+// Auch das Backend liest diese Datei (für Wetter, Lauftermine und Absagen).
+// Fällt ein Lauf aus, gehört das nicht hierher: Das trägst du auf
+// www.sunday-runday.com/admin.html ein, ganz ohne neues Deployment.
+//
 // Felder:
 //   id               kurz, nur Kleinbuchstaben und Bindestriche; steht in der Adresse
 //                    (www.sunday-runday.com/?division=erzgrube)
@@ -19,6 +23,9 @@
 //   spot             kurzer Name des Laufreviers, z. B. 'Nagoldtalsperre'
 //   spotPhrase       derselbe Name mit Präposition, z. B. 'an der Nagoldtalsperre'
 //   mapQuery         Suchbegriff für den Google-Maps-Link
+//   postalCode       Postleitzahl des Orts, für die Angaben an Suchmaschinen
+//   latitude         Breitengrad des Laufreviers, für die Wettervorhersage (ungefähr reicht)
+//   longitude        Längengrad des Laufreviers, für die Wettervorhersage
 //   startTime        Startzeit als 'HH:MM' oder null, solange sie noch nicht feststeht
 //   durationMinutes  ungefähre Dauer, für den Kalendereintrag
 //   meetingPoint     genauer Treffpunkt oder null
@@ -35,9 +42,12 @@ window.SUNDAY_RUNDAY_DIVISIONS = [
     spot: 'Nagoldtalsperre',
     spotPhrase: 'an der Nagoldtalsperre',
     mapQuery: 'Nagoldtalsperre Seewald',
-    startTime: null,
+    postalCode: '72297',
+    latitude: 48.5477,
+    longitude: 8.4730,
+    startTime: '10:00',
     durationMinutes: 90,
-    meetingPoint: null,
+    meetingPoint: 'Parkplatz P4',
     route: null,
     heading: {
       title: 'Ein See. Eine Runde.',
@@ -56,6 +66,9 @@ window.SUNDAY_RUNDAY_DIVISIONS = [
   //   spot: 'Stadtpark',
   //   spotPhrase: 'im Stadtpark',
   //   mapQuery: 'Stadtpark Musterstadt',
+  //   postalCode: '12345',
+  //   latitude: 48.0,
+  //   longitude: 8.0,
   //   startTime: '09:30',
   //   durationMinutes: 75,
   //   meetingPoint: 'Haupteingang am Parkplatz',

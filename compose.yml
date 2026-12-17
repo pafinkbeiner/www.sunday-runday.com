@@ -9,6 +9,9 @@ services:
     init: true
     environment:
     - PORT=80
+    # Password for admin.html, from the file .env next to this one (never commit it).
+    # Generate one with: openssl rand -base64 32
+    - ADMIN_TOKEN=${ADMIN_TOKEN:-}
     # Lets the unprivileged node user listen on port 80, as nginx did, so the
     # Caddy configuration does not need to change.
     sysctls:

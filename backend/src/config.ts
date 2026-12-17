@@ -13,7 +13,19 @@ function port(value: string | undefined, fallback: number): number {
   return parsed;
 }
 
+// Password for admin.html, where runs are cancelled. Without one (or with one
+// that is too short to be safe) the admin functions are switched off.
+function adminToken(value: string | undefined): string | null {
+  if (!value) return null;
+  if (value.length < 24) {
+    console.warn('ADMIN_TOKEN ist kürzer als 24 Zeichen und wird ignoriert. Die Admin-Seite bleibt gesperrt.');
+    return null;
+  }
+  return value;
+}
+
 export const config = {
+  adminToken: adminToken(process.env.ADMIN_TOKEN),
   port: port(process.env.PORT, 3000),
   host: process.env.HOST || '0.0.0.0',
   // The static website (index.html, styles.css, …).

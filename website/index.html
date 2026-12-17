@@ -22,6 +22,44 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/forest-640.webp 640w, assets/forest-960.webp 960w, assets/forest-1280.webp 1280w, assets/forest-1600.webp 1600w" imagesizes="(max-width: 760px) 88vw, (min-width: 1600px) 720px, 48vw" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.sunday-runday.com/#website",
+        "url": "https://www.sunday-runday.com/",
+        "name": "Sunday Runday",
+        "inLanguage": "de-DE",
+        "publisher": { "@id": "https://www.sunday-runday.com/#club" }
+      },
+      {
+        "@type": "SportsOrganization",
+        "@id": "https://www.sunday-runday.com/#club",
+        "name": "Sunday Runday",
+        "url": "https://www.sunday-runday.com/",
+        "logo": "https://www.sunday-runday.com/assets/apple-touch-icon.png",
+        "image": "https://www.sunday-runday.com/assets/og-image.jpg",
+        "description": "Running Club an der Nagoldtalsperre in Seewald. Gemeinsam laufen, jeden Sonntag um 10:00 Uhr, mitten im Schwarzwald. Kostenlos und für jedes Tempo.",
+        "email": "info@sunday-runday.com",
+        "sport": "Laufen",
+        "areaServed": "Seewald im Schwarzwald",
+        "location": {
+          "@type": "Place",
+          "name": "Nagoldtalsperre, Parkplatz P4",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Seewald",
+            "postalCode": "72297",
+            "addressRegion": "Baden-Württemberg",
+            "addressCountry": "DE"
+          }
+        }
+      }
+    ]
+  }
+  </script>
   <script src="divisions.js" defer></script>
   <script src="script.js" defer></script>
 </head>
@@ -41,6 +79,7 @@
         <h1 id="hero-title">SONNTAG.<br>LAUFSCHUHE.<br><span>RAUS.</span></h1>
         <p>Frische Luft. Gute Leute. Eine Runde am See.<br>Dein Sonntag gehört ab jetzt nach draußen.</p>
         <a class="button" href="#mitlaufen">Lauf mit uns <span aria-hidden="true"><svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M11 4h9v9"/></svg></span></a>
+        <a class="run-pill" id="hero-status" href="#mitlaufen" hidden></a>
         <div class="hero-footnote"><span class="little-sun" aria-hidden="true">☼</span> <span data-div="heroFootnote">Jeden Sonntag. An der Nagoldtalsperre.</span></div>
       </div>
       <div class="hero-image">
@@ -63,7 +102,7 @@
       <div class="section-wrap">
         <div class="section-heading"><div><div class="eyebrow">02 / UNSERE DIVISIONS</div><h2 id="divisions-title">Ein Club.<br><span class="serif">Viele Sonntage.</span></h2></div><p>Jede Division läuft vor Ort ihre eigene Sonntagsrunde.<br>Wähle deine, die Infos weiter unten passen sich an.</p></div>
         <ul class="division-list" id="division-list">
-          <li class="division-static"><div class="division-card is-selected"><span class="division-badge">Aktiv</span><strong class="division-name">Erzgrube</strong><span class="division-place">Nagoldtalsperre · Seewald</span><span class="division-foot"><span>Sonntags · Startzeit folgt</span></span></div></li>
+          <li class="division-static"><div class="division-card is-selected"><span class="division-badge">Aktiv</span><strong class="division-name">Erzgrube</strong><span class="division-place">Nagoldtalsperre · Seewald</span><span class="division-foot"><span>Sonntags · Start 10:00 Uhr</span></span></div></li>
           <li><a class="division-card division-new" href="division-gruenden.html"><span class="division-badge">Deine Stadt fehlt?</span><strong class="division-name">Gründe eine<br><span class="serif">Division.</span></strong><span class="division-place">Bring Sunday Runday zu dir nach Hause. Wir helfen dir beim Start.</span><span class="division-foot"><span>Jetzt bewerben</span><span class="division-state"><svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M11 4h9v9"/></svg></span></span></a></li>
         </ul>
         <p class="division-current"><span id="division-current" aria-live="polite">Du siehst gerade die Infos der Division Erzgrube.</span> <a href="#sonntagslauf">Zum Sonntagslauf <span aria-hidden="true">↓</span></a></p>
@@ -74,12 +113,12 @@
       <div class="run-grid"><div class="location-art" role="img" aria-label="Illustration eines Sees zwischen bewaldeten Hügeln, keine Streckenkarte">
         <svg viewBox="0 0 650 420" aria-hidden="true"><defs><pattern id="contours" width="100" height="70" patternUnits="userSpaceOnUse"><path d="M-20 60Q25 0 75 45T150 20M-20 75Q25 15 75 60T150 35" fill="none" stroke="#345346" stroke-width="1"/></pattern></defs><rect width="650" height="420" fill="#dce3d5"/><rect width="650" height="420" fill="url(#contours)" opacity=".18"/><path d="M350-30C490 30 275 90 386 166S422 226 340 282 311 385 223 460L70 460C170 329 169 300 229 253S335 221 270 165 288 10 310-30Z" fill="#8fb0ac"/><path d="M409 28C450 110 368 92 430 176S425 271 370 298 354 364 325 405M263 20C185 76 221 129 213 174S136 244 144 294 113 357 84 393" stroke="#f9f7ee" stroke-width="5" stroke-dasharray="7 10" stroke-linecap="round" fill="none"/><g fill="#294d3a"><path d="m102 78-15 27h9l-17 26h46l-17-26h9zM143 111l-12 22h7l-14 23h38l-14-23h7zM493 222l-17 30h10l-19 30h52l-19-30h10zM536 247l-12 22h7l-14 23h38l-14-23h7zM452 318l-12 22h7l-14 23h38l-14-23h7zM184 40l-12 22h7l-14 23h38l-14-23h7z"/></g><circle cx="367" cy="256" r="20" fill="#ec693e"/><circle cx="367" cy="256" r="7" fill="#fff7e9"/><text x="285" y="208" fill="#315b57" font-family="Georgia, serif" font-size="18" transform="rotate(-30 285 208)">See you outside.</text><g transform="translate(577 39)" fill="#294d3a"><text x="0" y="0" font-size="12" font-family="Arial" text-anchor="middle">N</text><path d="m0 10-6 24 6-5 6 5z"/></g></svg>
         <span class="map-tag" data-div="mapTag">NAGOLDTALSPERRE · SEEWALD</span><span class="map-caption">Illustration · keine Streckenkarte</span></div>
-        <div class="run-details"><div class="detail-row"><span class="detail-icon" aria-hidden="true">☼</span><div><span class="detail-label">WANN?</span><h3 data-div="whenTitle">Immer sonntags.</h3><p data-div="whenText">Die genaue Startzeit geben wir hier noch bekannt.</p></div></div><div class="detail-row"><span class="detail-icon" aria-hidden="true">⌖</span><div><span class="detail-label">WO?</span><h3 data-div="whereTitle">Nagoldtalsperre, Seewald.</h3><p data-div="whereText">Unser Laufrevier im Schwarzwald. Der genaue Treffpunkt folgt.</p></div></div><div class="detail-row"><span class="detail-icon" aria-hidden="true"><svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M11 4h9v9"/></svg></span><div><span class="detail-label">WAS BRAUCHST DU?</span><h3>Laufschuhe & Lust auf draußen.</h3><p>Denk an etwas zu trinken und Kleidung, die zum Wetter passt.</p></div></div><a class="text-link" id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Nagoldtalsperre%20Seewald" target="_blank" rel="noopener noreferrer">Nagoldtalsperre auf der Karte ansehen <span aria-hidden="true"><svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M11 4h9v9"/></svg></span></a></div>
+        <div class="run-details"><div class="detail-row"><span class="detail-icon" aria-hidden="true">☼</span><div><span class="detail-label">WANN?</span><h3 data-div="whenTitle">Sonntags um 10:00 Uhr.</h3><p data-div="whenText">Komm ein paar Minuten früher, dann starten wir gemeinsam.</p></div></div><div class="detail-row"><span class="detail-icon" aria-hidden="true">⌖</span><div><span class="detail-label">WO?</span><h3 data-div="whereTitle">Nagoldtalsperre, Seewald.</h3><p data-div="whereText">Treffpunkt: Parkplatz P4.</p></div></div><div class="detail-row"><span class="detail-icon" aria-hidden="true"><svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M11 4h9v9"/></svg></span><div><span class="detail-label">WAS BRAUCHST DU?</span><h3>Laufschuhe & Lust auf draußen.</h3><p>Denk an etwas zu trinken und Kleidung, die zum Wetter passt.</p></div></div><a class="text-link" id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Nagoldtalsperre%20Seewald" target="_blank" rel="noopener noreferrer">Nagoldtalsperre auf der Karte ansehen <span aria-hidden="true"><svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M11 4h9v9"/></svg></span></a></div>
       </div></div>
     </section>
     <section class="values section-wrap"><div class="value"><span>01</span><h3>Zusammen los.</h3><p>Neue Gesichter, gemeinsame Kilometer. Aus einem Sonntag kann eine schöne Gewohnheit werden.</p></div><div class="value"><span>02</span><h3>Kopf aus. Natur an.</h3><p>Zwischen See und Schwarzwald ist genug Platz, um den Alltag für eine Weile hinter dir zu lassen.</p></div><div class="value"><span>03</span><h3>Einfach mal machen.</h3><p>Es braucht keinen perfekten Moment. Ein Sonntag und ein Paar Laufschuhe sind ein guter Anfang.</p></div></section>
-    <section class="join-section section-wrap" id="mitlaufen"><div class="join-card"><div><div class="eyebrow">DEIN SONNTAG HAT WAS BESSERES VOR.</div><h2>Wir sehen uns<br><span class="serif">draußen.</span><span class="join-star" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07 19.07 4.93"/></svg></span></h2><p>Mach den ersten Schritt. Den nächsten laufen wir zusammen.</p></div><div class="next-run"><span class="detail-label">DER NÄCHSTE SONNTAG · <span data-div="nameUpper">ERZGRUBE</span></span><strong id="next-sunday">Jeden Sonntag</strong><span data-div="placeDot">Nagoldtalsperre · Seewald</span><button class="button button-dark" id="calendar-button">Sonntag vormerken <span aria-hidden="true"><svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M11 4h9v9"/></svg></span></button><p data-div="nextRunNote">Startzeit und genauer Treffpunkt folgen hier.<br>Schau vor deinem ersten Lauf noch einmal vorbei.</p><span id="calendar-status" class="calendar-status" role="status"></span></div></div></section>
-    <section class="faq section-wrap" id="fragen"><div><div class="eyebrow">04 / GUT ZU WISSEN</div><h2>Noch eine<br><span class="serif">Frage?</span></h2></div><div class="faq-list"><details><summary>Wann und wo läuft Sunday Runday?<span aria-hidden="true">+</span></summary><p data-div="faqWhere">Die Division Erzgrube läuft jeden Sonntag an der Nagoldtalsperre in Seewald. Die genaue Uhrzeit und den konkreten Treffpunkt ergänzen wir hier, sobald sie feststehen.</p></details><details><summary>Kann ich auch zum ersten Mal mitlaufen?<span aria-hidden="true">+</span></summary><p>Du möchtest Sunday Runday kennenlernen? Sehr gerne. Schau vor deinem ersten Besuch hier nach Startzeit und Treffpunkt und bring deine Laufschuhe mit.</p></details><details><summary>Wie lang und wie schnell ist die Runde?<span aria-hidden="true">+</span></summary><p data-div="faqRoute">Angaben zur Strecke, Distanz und zum Tempo folgen hier. So kannst du vor deinem ersten Lauf einschätzen, ob die Runde zu dir passt.</p></details><details><summary>Was sollte ich mitbringen?<span aria-hidden="true">+</span></summary><p>Laufschuhe, in denen du dich wohlfühlst, wettergerechte Kleidung und etwas zu trinken. Und natürlich Lust auf eine gemeinsame Runde draußen.</p></details><details><summary>Kann ich bei mir vor Ort eine Division gründen?<span aria-hidden="true">+</span></summary><p>Sehr gerne. Bewirb dich über unser <a href="division-gruenden.html">Formular</a> und erzähl uns, wo du laufen möchtest. Wir melden uns bei dir und besprechen alles Weitere.</p></details></div></section>
+    <section class="join-section section-wrap" id="mitlaufen"><div class="join-card"><div><div class="eyebrow">DEIN SONNTAG HAT WAS BESSERES VOR.</div><h2>Wir sehen uns<br><span class="serif">draußen.</span><span class="join-star" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07 19.07 4.93"/></svg></span></h2><p>Mach den ersten Schritt. Den nächsten laufen wir zusammen.</p></div><div class="next-run"><span class="detail-label">DER NÄCHSTE SONNTAG · <span data-div="nameUpper">ERZGRUBE</span></span><strong id="next-sunday">Jeden Sonntag</strong><span data-div="placeDot">Nagoldtalsperre · Seewald</span><div class="run-state" id="run-state" hidden></div><div class="run-weather" id="run-weather" hidden></div><button class="button button-dark" id="calendar-button">Sonntag vormerken <span aria-hidden="true"><svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M11 4h9v9"/></svg></span></button><p data-div="nextRunNote">Start um 10:00 Uhr, Treffpunkt: Parkplatz P4.<br>Komm einfach vorbei, wir freuen uns auf dich.</p><span id="calendar-status" class="calendar-status" role="status"></span></div></div></section>
+    <section class="faq section-wrap" id="fragen"><div><div class="eyebrow">04 / GUT ZU WISSEN</div><h2>Noch eine<br><span class="serif">Frage?</span></h2></div><div class="faq-list"><details><summary>Wann und wo läuft Sunday Runday?<span aria-hidden="true">+</span></summary><p data-div="faqWhere">Die Division Erzgrube läuft jeden Sonntag an der Nagoldtalsperre in Seewald. Start ist um 10:00 Uhr, Treffpunkt: Parkplatz P4.</p></details><details><summary>Kann ich auch zum ersten Mal mitlaufen?<span aria-hidden="true">+</span></summary><p>Du möchtest Sunday Runday kennenlernen? Sehr gerne. Schau vor deinem ersten Besuch kurz hier vorbei: Unter „Der nächste Sonntag“ steht, ob der Lauf stattfindet. Dann bring einfach deine Laufschuhe mit.</p></details><details><summary>Wie lang und wie schnell ist die Runde?<span aria-hidden="true">+</span></summary><p data-div="faqRoute">Angaben zur Strecke, Distanz und zum Tempo folgen hier. So kannst du vor deinem ersten Lauf einschätzen, ob die Runde zu dir passt.</p></details><details><summary>Was sollte ich mitbringen?<span aria-hidden="true">+</span></summary><p>Laufschuhe, in denen du dich wohlfühlst, wettergerechte Kleidung und etwas zu trinken. Und natürlich Lust auf eine gemeinsame Runde draußen.</p></details><details><summary>Kann ich bei mir vor Ort eine Division gründen?<span aria-hidden="true">+</span></summary><p>Sehr gerne. Bewirb dich über unser <a href="division-gruenden.html">Formular</a> und erzähl uns, wo du laufen möchtest. Wir melden uns bei dir und besprechen alles Weitere.</p></details></div></section>
     <section class="watchface-section" id="watchface" aria-labelledby="watchface-title">
       <div class="section-wrap">
         <div class="section-heading"><div><div class="eyebrow">05 / FÜR DEIN HANDGELENK</div><h2 id="watchface-title">Der Sonntag<br><span class="serif">immer im Blick.</span></h2></div><p>Unser Watchface für Garmin.<br>Kostenlos im Connect IQ Store.</p></div>

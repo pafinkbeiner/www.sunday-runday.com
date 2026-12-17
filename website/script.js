@@ -261,3 +261,207 @@ document.querySelector('#calendar-button').addEventListener('click', () => {
     ? 'Kalenderdatei erstellt. Öffne sie in deiner Kalender-App, dann steht der Lauf jeden Sonntag drin.'
     : 'Kalenderdatei erstellt. Öffne sie in deiner Kalender-App, um den Sonntag vorzumerken.';
 });
+
+// ---------------------------------------------------------------------------
+// Findet der nächste Lauf statt, und wie wird das Wetter? Beides kommt von
+// unserem eigenen Server (/api/runs und /api/weather/…). Das Wetter holt der
+// Server bei Open-Meteo, der Browser spricht keinen fremden Dienst an. Ist der
+// Server nicht erreichbar, bleibt alles ausgeblendet und die Seite zeigt die
+// festen Angaben.
+const runsByDivision = new Map();
+const weatherByDivision = new Map();
+let runsLoadedAt = 0;
+
+const heroStatus = document.querySelector('#hero-status');
+const runState = document.querySelector('#run-state');
+const runWeather = document.querySelector('#run-weather');
+const nextSunday = document.querySelector('#next-sunday');
+const nextRunNote = document.querySelector('[data-div="nextRunNote"]');
+
+const runDate = iso => new Date(`${iso}T00:00:00Z`);
+const weekdayFormatter = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const berlinToday = () => new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'
+}).format(new Date());
+
+// Line icons in the style of the rest of the page.
+const CLOUD = 'M7.5 18.5h9.5a3.75 3.75 0 0 0 .4-7.48 5.5 5.5 0 0 0-10.6 1.5A3 3 0 0 0 7.5 18.5Z';
+const WEATHER_ICONS = {
+  sonne: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  wolkig: `<path d="M8 4.5v1.2M3.6 9h1.2M4.9 5.9l.9.9M11.1 5.9l-.9.9M5.6 11.2A3 3 0 1 1 10.9 8"/><path d="${CLOUD}" transform="translate(1.5 1)"/>`,
+  bedeckt: `<path d="${CLOUD}"/>`,
+  nebel: '<path d="M4 8h16M2.5 12h13M7 16h14.5M4 20h12"/>',
+  regen: `<path d="${CLOUD}" transform="translate(0 -3.5)"/><path d="M9 18.5 8 21M13 18.5 12 21M17 18.5 16 21"/>`,
+  schnee: `<path d="${CLOUD}" transform="translate(0 -3.5)"/><path d="M8.5 19.5h.01M12.5 21h.01M16.5 19.5h.01M10.5 22.5h.01M14.5 22.5h.01" stroke-width="2.2"/>`,
+  gewitter: `<path d="${CLOUD}" transform="translate(0 -3.5)"/><path d="m13 15.5-2.5 3.5h3L11 22.5"/>`
+};
+
+function weatherIcon(kind) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', 'ico weather-ico');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.innerHTML = WEATHER_ICONS[kind] || WEATHER_ICONS.bedeckt;
+  return svg;
+}
+
+function renderWeather(run) {
+  const forecast = weatherByDivision.get(division.id);
+  if (!run || run.status === 'faellt-aus' || !forecast || forecast.date !== run.date) {
+    runWeather.hidden = true;
+    return;
+  }
+  const details = [`gefühlt ${forecast.apparentTemperature} °C`];
+  if (forecast.precipitationProbability !== null) details.push(`Regen ${forecast.precipitationProbability} %`);
+  details.push(`Wind ${forecast.windSpeed} km/h`);
+
+  const main = el('span', 'weather-main');
+  main.append(el('strong', '', `${forecast.temperature} °C`), ` ${forecast.description}`);
+  const source = el('span', 'weather-source', `Vorhersage für ${forecast.time} Uhr · Daten: `);
+  const link = el('a', '', 'Open-Meteo');
+  link.href = 'https://open-meteo.com/';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  source.append(link);
+  const text = el('span', 'weather-text');
+  text.append(main, el('span', 'weather-details', details.join(' · ')), source);
+  runWeather.replaceChildren(weatherIcon(forecast.kind), text);
+  runWeather.setAttribute('aria-label', `Wetter am Sonntag um ${forecast.time} Uhr: ${forecast.temperature} Grad, ${forecast.description}, ${details.join(', ')}`);
+  runWeather.hidden = false;
+}
+
+function renderRunStatus() {
+  const runs = runsByDivision.get(division.id) || [];
+  const run = runs[0];
+  if (!run) {
+    heroStatus.hidden = true;
+    runState.hidden = true;
+    runWeather.hidden = true;
+    nextSunday.classList.remove('is-cancelled');
+    return;
+  }
+
+  const cancelled = run.status === 'faellt-aus';
+  const isToday = run.date === berlinToday();
+  const time = startLabel(division);
+  nextSunday.textContent = isToday ? 'Heute' : dateFormatter.format(runDate(run.date));
+  nextSunday.classList.toggle('is-cancelled', cancelled);
+
+  // Badge and note in the orange card.
+  const badge = el('span', cancelled ? 'run-badge is-cancelled' : 'run-badge', cancelled ? 'Fällt aus' : 'Findet statt');
+  runState.replaceChildren(badge);
+  if (run.note) runState.append(el('span', 'run-note', run.note));
+  runState.hidden = false;
+
+  // The pill in the hero, so a cancellation is seen right away.
+  const day = isToday ? 'Heute' : weekdayFormatter.format(runDate(run.date));
+  heroStatus.classList.toggle('is-cancelled', cancelled);
+  heroStatus.textContent = cancelled
+    ? `${day}: Der Lauf fällt aus`
+    : `Nächster Lauf: ${day}${time ? ` · ${time}` : ''} · findet statt`;
+
+  if (cancelled) {
+    const nextRun = runs.find(item => item.status !== 'faellt-aus');
+    const meet = division.meetingPoint ? `, Treffpunkt: ${division.meetingPoint}` : '';
+    setLines(nextRunNote, nextRun
+      ? `Weiter geht es am ${dateFormatter.format(runDate(nextRun.date))}${time ? ` um ${time}` : ''}${meet}.\nWir freuen uns auf dich.`
+      : 'Wann es weitergeht, steht bald hier.\nSchau einfach wieder vorbei.');
+  }
+  heroStatus.hidden = false;
+  renderWeather(run);
+}
+
+// Every coming run of every division as schema.org events, so search engines
+// know the dates and whether a run is cancelled.
+function renderRunsJsonLd() {
+  const events = [];
+  DIVISIONS.forEach(item => {
+    (runsByDivision.get(item.id) || []).forEach(run => {
+      if (!run.start) return;
+      events.push({
+        '@type': 'Event',
+        name: `Sunday Runday ${item.name} – Sonntagslauf`,
+        description: `Gemeinsamer Lauf der Division ${item.name} ${item.spotPhrase}. Kostenlos, in deinem Tempo, einfach vorbeikommen.${run.note ? ` ${run.note}` : ''}`,
+        startDate: run.start,
+        endDate: run.end,
+        eventStatus: run.status === 'faellt-aus' ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: {
+          '@type': 'Place',
+          name: [item.meetingPoint, item.spot].filter(Boolean).join(', '),
+          address: { '@type': 'PostalAddress', addressLocality: item.town, postalCode: item.postalCode, addressCountry: 'DE' }
+        },
+        image: [`${SITE_URL}assets/og-image.jpg`],
+        organizer: { '@type': 'SportsOrganization', name: 'Sunday Runday', url: SITE_URL },
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: divisionUrl(item) },
+        url: divisionUrl(item)
+      });
+    });
+  });
+  let script = document.querySelector('#runs-jsonld');
+  if (!events.length) {
+    script?.remove();
+    return;
+  }
+  if (!script) {
+    script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'runs-jsonld';
+    document.head.append(script);
+  }
+  script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': events });
+}
+
+async function loadWeather(id) {
+  if (weatherByDivision.has(id)) return;
+  weatherByDivision.set(id, null);
+  try {
+    const response = await fetch(`/api/weather/${encodeURIComponent(id)}`);
+    if (!response.ok) return;
+    weatherByDivision.set(id, (await response.json()).forecast);
+    if (division.id === id) renderRunStatus();
+  } catch {
+    // No forecast then; the rest of the page is unaffected.
+  }
+}
+
+async function loadRuns() {
+  runsLoadedAt = Date.now();
+  try {
+    const response = await fetch('/api/runs');
+    if (!response.ok) return;
+    const data = await response.json();
+    runsByDivision.clear();
+    data.divisions.forEach(item => runsByDivision.set(item.id, item.runs));
+    renderRunStatus();
+    renderRunsJsonLd();
+    loadWeather(division.id);
+  } catch {
+    // Server not reachable: the fixed texts stay.
+  }
+}
+
+if (DIVISIONS.length) {
+  loadRuns();
+  divisionSelect.addEventListener('change', () => {
+    renderRunStatus();
+    loadWeather(division.id);
+  });
+  divisionList.addEventListener('click', event => {
+    if (!event.target.closest('button.division-card')) return;
+    renderRunStatus();
+    loadWeather(division.id);
+  });
+  // A page left open for a while shows the current state again.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (Date.now() - runsLoadedAt > 10 * 60 * 1000) {
+      weatherByDivision.clear();
+      loadRuns();
+    } else {
+      renderRunStatus();
+    }
+  });
+}

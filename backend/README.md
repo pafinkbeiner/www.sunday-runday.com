@@ -28,6 +28,7 @@ npm start          # dist/server.js starten
 | `HOST`          | `0.0.0.0`                        | Adresse des Servers      |
 | `STATIC_DIR`    | `../website`                     | Ordner der Website       |
 | `DATABASE_PATH` | `data/sunday-runday.db`          | SQLite-Datei             |
+| `ADMIN_TOKEN`   | keiner (Admin-Seite gesperrt)    | Passwort für `admin.html`, mindestens 24 Zeichen |
 
 ## Aufbau
 
@@ -36,6 +37,20 @@ npm start          # dist/server.js starten
 - `src/routes/api.ts`: alles unter `/api`, z. B. `/api/health`; hier kommt später Garmin dazu
 - `src/db.ts`: SQLite über das in Node eingebaute `node:sqlite`, mit Migrationen
 - `src/config.ts`: Einstellungen
+- `src/divisions.ts`: liest die Divisions aus `website/divisions.js`, damit sie nur an einer Stelle stehen
+- `src/sundays.ts`: Datum des nächsten Laufs, Zeitzone Europe/Berlin
+- `src/weather.ts`: Wettervorhersage von Open-Meteo, zwischengespeichert
+
+## Findet der Lauf statt?
+
+Ohne Eintrag findet jeder Sonntagslauf statt. Absagen trägst du auf `/admin.html` ein. Dafür braucht der Server ein `ADMIN_TOKEN`. Auf dem Server steht es in der Datei `.env` neben `compose.yml`:
+
+```sh
+echo "ADMIN_TOKEN=$(openssl rand -base64 32)" >> .env
+docker compose up -d
+```
+
+Die Startseite holt den Status über `GET /api/runs` und das Wetter über `GET /api/weather/:division`. Daraus baut sie auch die Lauftermine als strukturierte Daten (schema.org `Event`) für Google, bei einer Absage mit `EventCancelled`.
 
 Neue Tabellen kommen als neuer Eintrag in die Liste `migrations` in `src/db.ts`. Bestehende Einträge nie ändern, nur neue anhängen.
 

@@ -3,7 +3,7 @@ import { config } from './config.ts';
 import { openDatabase } from './db.ts';
 
 const db = openDatabase(config.databasePath);
-const app = createApp({ staticDir: config.staticDir, db });
+const app = createApp({ staticDir: config.staticDir, db, adminToken: config.adminToken });
 
 const server = app.listen(config.port, config.host, error => {
   if (error) throw error;

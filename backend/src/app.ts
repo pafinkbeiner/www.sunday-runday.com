@@ -5,9 +5,10 @@ import { apiRouter } from './routes/api.ts';
 interface AppOptions {
   staticDir: string;
   db: Database;
+  adminToken: string | null;
 }
 
-export function createApp({ staticDir, db }: AppOptions): Express {
+export function createApp({ staticDir, db, adminToken }: AppOptions): Express {
   const app = express();
   app.disable('x-powered-by');
   // Caddy terminates HTTPS in front of us and talks to us over the Docker network.
@@ -16,7 +17,7 @@ export function createApp({ staticDir, db }: AppOptions): Express {
   // Privacy: there is deliberately no request logging. Visitor IPs and
   // requested URLs are never written anywhere (see datenschutz.html, point 3).
 
-  app.use('/api', apiRouter({ db }));
+  app.use('/api', apiRouter({ db, staticDir, adminToken }));
 
   // The website, served like nginx did before: index.html for folders, 404 otherwise.
   app.use(express.static(staticDir, { index: 'index.html', dotfiles: 'ignore' }));

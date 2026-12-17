@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203d32">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Läufe verwalten — Sunday Runday</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="divisions.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt</a>
+  <header class="header">
+    <a class="brand" href="/" aria-label="Sunday Runday Startseite"><span class="brand-sun" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07 19.07 4.93"/></svg></span><span>SUNDAY<br>RUNDAY<span class="brand-dot">.</span></span></a>
+    <a class="back-home" href="/"><span aria-hidden="true">←</span> Zur Startseite</a>
+  </header>
+  <main id="main" class="legal admin">
+    <div class="eyebrow"><span class="status-dot"></span> INTERN</div>
+    <h1>Läufe verwalten</h1>
+    <p class="legal-lead">Hier legst du fest, ob der Sonntagslauf stattfindet. Die Startseite zeigt es sofort an, auch Google bekommt die Absage mit.</p>
+
+    <noscript><p>Diese Seite braucht JavaScript.</p></noscript>
+
+    <form class="apply-form admin-login" id="admin-login">
+      <div class="field field-wide"><label for="admin-token">Admin-Passwort</label><input id="admin-token" type="password" autocomplete="current-password" required></div>
+      <div class="form-actions">
+        <button class="button" type="submit">Anmelden <span aria-hidden="true"><svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M11 4h9v9"/></svg></span></button>
+        <p class="form-note" id="admin-login-status" role="status">Das Passwort steht als <code>ADMIN_TOKEN</code> in der Datei <code>.env</code> auf dem Server. Es bleibt nur, solange diese Seite offen ist.</p>
+      </div>
+    </form>
+
+    <section id="admin-runs" hidden>
+      <div class="admin-toolbar">
+        <label class="field" id="admin-division-field" hidden><span class="admin-label">Division</span><select id="admin-division"></select></label>
+        <button class="text-link admin-logout" type="button" id="admin-logout">Abmelden</button>
+      </div>
+      <p>Ohne Eintrag findet ein Lauf statt. Wähle „Fällt aus“ und schreib, wenn du magst, kurz den Grund dazu. Er erscheint auf der Startseite.</p>
+      <div class="admin-list" id="admin-list" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
