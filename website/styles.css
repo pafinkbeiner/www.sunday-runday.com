@@ -178,3 +178,5 @@ button.division-card:hover,.division-new:hover{border-color:var(--green);transfo
 .shop-actions .text-link{margin-top:0}
 .shop-embed{min-height:400px}
 .shop-embed:focus{outline:none}
+.legal-box{border:1px solid var(--line);border-left:3px solid var(--orange);background:#eaece2;border-radius:3px;padding:20px 24px 6px;margin:22px 0}
+.legal-box h3{font-size:17px;letter-spacing:-.3px;margin:0 0 10px}
