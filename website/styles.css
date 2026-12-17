@@ -168,3 +168,13 @@ button.division-card:hover,.division-new:hover{border-color:var(--green);transfo
 .field input,.field select,.field textarea{font-size:16px}
 }
 .legal code{font-family:Menlo,Consolas,monospace;font-size:.88em;background:#eaece2;border-radius:2px;padding:1px 5px}
+/* Shop */
+.shop-section{background:#eaece2}
+.shop-consent{max-width:720px}
+.shop-consent h2{margin-top:0}
+.shop-consent p{font-size:14px;line-height:1.9;color:#5c685f;margin:22px 0 30px}
+.shop-consent p a{color:var(--green);border-bottom:1px solid #b4bcb0}
+.shop-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px}
+.shop-actions .text-link{margin-top:0}
+.shop-embed{min-height:400px}
+.shop-embed:focus{outline:none}
