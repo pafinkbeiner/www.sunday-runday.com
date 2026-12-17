@@ -47,7 +47,7 @@ window.SUNDAY_RUNDAY_DIVISIONS = [
     longitude: 8.4730,
     startTime: '10:00',
     durationMinutes: 90,
-    meetingPoint: 'Parkplatz P4',
+    meetingPoint: 'Parkplatz P3',
     route: null,
     heading: {
       title: 'Ein See. Eine Runde.',
